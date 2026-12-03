@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafii Afif | DevOps Presentation for Mesh403</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Rafii Afif</span>
+      <span class="brand-context">DevOps Engineer Interview: Mesh403 (PT Petrolink Services Indonesia)</span>
+    </div>
+    <div class="topbar-controls">
+      <button type="button" class="btn" id="btnOverview" aria-haspopup="dialog" aria-controls="overviewModal">Slides (G)</button>
+      <button type="button" class="btn" id="btnNotes" aria-expanded="false" aria-controls="notesDrawer">Script Notes (N)</button>
+      <button type="button" class="btn" id="btnTheme" aria-pressed="false">Dark Mode (T)</button>
+    </div>
+  </header>
+
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <main class="stage" id="deckStage">
+    <!-- SLIDE 1 -->
+    <section class="slide is-active" data-slide="1" data-title="About Me & My Background"
+      data-notes="Say: Hi Adi and Fendi, thank you for your time today. My name is Rafii Afif. I am currently a DevSecOps Engineer at AXA Insurance Indonesia, with more than 5 years of experience in IT operations, development, and DevOps. At AXA, I build automated CI/CD pipelines, manage OpenShift and Kubernetes apps, and add security checks before code goes to production. I am excited about Mesh403 because my daily work already focuses on secure, zero-trust delivery.">
+      <div class="slide-meta">
+        <span class="slide-kicker">01. About Me</span>
+        <span class="slide-counter mono">01 / 08</span>
+      </div>
+      <div class="split-hero">
+        <div>
+          <h1>Hi, I am Rafii Afif</h1>
+          <p class="lead">
+            DevSecOps and DevOps Engineer at AXA Insurance Indonesia. I automate deployments, manage containers on Kubernetes and OpenShift, and make sure every release is safe and reliable.
+          </p>
+          <div class="fact-list">
+            <div class="fact-box">
+              <div class="fact-value mono">5+ Years</div>
+              <div class="fact-label">Working across IT Ops, Development, DevOps, and DevSecOps</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-value mono">100%</div>
+              <div class="fact-label">Security checks automated in our AXA CI/CD pipelines</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-value mono">CCNA + ITIL v4</div>
+              <div class="fact-label">Strong networking basics plus IT service management</div>
+            </div>
+            <div class="fact-box">
+              <div class="fact-value mono">B.Sc. 3.41 GPA</div>
+              <div class="fact-label">Informatics Engineering, Universitas Jenderal Achmad Yani</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="timeline" aria-label="Work history">
+          <h3>My Career Path</h3>
+          <div class="timeline-item">
+            <div class="timeline-role">DevSecOps Engineer</div>
+            <div class="timeline-org">AXA Insurance Indonesia (05/2026 to Present)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-role">DevOps Engineer</div>
+            <div class="timeline-org">AXA Insurance Indonesia (05/2025 to 05/2026)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-role">IT Operations</div>
+            <div class="timeline-org">Great Eastern General Insurance (12/2024 to 05/2025)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-role">IT Support Engineer II</div>
+            <div class="timeline-org">AccelByte (01/2023 to 11/2024)</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-role">Business Ops &amp; Full-Stack Developer</div>
+            <div class="timeline-org">Hubster Indonesia &amp; PT. Cemara Agung Mandiri (2020 to 2022)</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-slide="2" data-title="Why I Fit the Mesh403 DevOps Role"
+      data-notes="Say: Here is how my real work matches what Mesh403 needs. First, I manage Docker and OpenShift/Kubernetes daily with zero-downtime updates. Second, I build reusable CI/CD pipelines and understand pull-based GitOps with ArgoCD. Third, because AXA is a strict insurance company, I already build zero-trust security checks like image scanning, secret scanning, and image signing. Fourth, I use Terraform on AWS and Grafana for monitoring.">
+      <div class="slide-meta">
+        <span class="slide-kicker">02. Job Match</span>
+        <span class="slide-counter mono">02 / 08</span>
+      </div>
+      <h2>How My Skills Match Mesh403</h2>
+      <p class="lead">Every key area in your DevOps role connects directly to systems I already build and maintain.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>What Mesh403 Needs</th>
+              <th>What I Have Done</th>
+              <th>How It Helps Mesh403</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Docker &amp; Kubernetes</strong></td>
+              <td>Managed OpenShift/K8s apps at AXA (Deployments, Services, Secrets, Ingress, PDBs, CronJobs) and multi-stage Docker builds.</td>
+              <td>Safe updates with zero downtime and smaller, non-root containers.</td>
+            </tr>
+            <tr>
+              <td><strong>CI/CD &amp; GitOps</strong></td>
+              <td>Built 6 shared Jenkins pipeline templates for Java, .NET, Node.js, and PHP, plus GitHub Actions and JFrog Artifactory.</td>
+              <td>Fast, repeatable builds that connect cleanly to ArgoCD or Flux.</td>
+            </tr>
+            <tr>
+              <td><strong>Zero-Trust Security</strong></td>
+              <td>Automated Gitleaks, Checkmarx, SonarQube, Trivy, Checkov, Cosign image signing, SBOM tracking, and OWASP ZAP.</td>
+              <td>Fits Mesh403's zero-trust rules so unsafe code never reaches production.</td>
+            </tr>
+            <tr>
+              <td><strong>IaC &amp; Monitoring</strong></td>
+              <td>Provisioned AWS with Terraform (automateCRM), built live Grafana dashboards, and hold a CCNA networking certificate.</td>
+              <td>Repeatable cloud setup, strict NetworkPolicies, and clear system visibility.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-slide="3" data-title="Real Project 1: Secure CI/CD Pipeline at AXA"
+      data-notes="Say: At AXA, I built one standard secure pipeline used by multiple dev teams. Every code push goes through 4 clear steps: check for leaked secrets and old runtimes, scan source code and YAML files, scan and sign the Docker image with Cosign, then run security testing before deployment. One key design choice: on feature branches we only show warnings so developers stay fast, but on master and release branches we block bad builds automatically.">
+      <div class="slide-meta">
+        <span class="slide-kicker">03. Real Work at AXA</span>
+        <span class="slide-counter mono">03 / 08</span>
+      </div>
+      <h2>Automated Secure CI/CD Pipeline (AXA)</h2>
+      <p class="lead">One reusable pipeline flow covering Java, .NET, Node.js, and PHP teams without copy-pasting scripts.</p>
+
+      <div class="pipeline-rail">
+        <div class="stage-step">
+          <div class="step-num mono">STEP 1</div>
+          <h3>Check Secrets &amp; Design</h3>
+          <p class="step-desc">Gitleaks catches leaked passwords. OWASP Threat Dragon checks threats, and our EOL check flags outdated runtimes.</p>
+        </div>
+        <div class="stage-step">
+          <div class="step-num mono">STEP 2</div>
+          <h3>Scan Code &amp; Configs</h3>
+          <p class="step-desc">Checkmarx and SonarQube check code bugs. Checkov checks Kubernetes and IaC files for unsafe settings.</p>
+        </div>
+        <div class="stage-step">
+          <div class="step-num mono">STEP 3</div>
+          <h3>Scan &amp; Sign Image</h3>
+          <p class="step-desc">Trivy scans the Docker image, CycloneDX saves the package list (SBOM), and Cosign signs the image digest.</p>
+        </div>
+        <div class="stage-step">
+          <div class="step-num mono">STEP 4</div>
+          <h3>Test &amp; Deploy</h3>
+          <p class="step-desc">OWASP ZAP tests the running app over a Kubernetes tunnel, then OpenShift rolls out the update safely.</p>
+        </div>
+      </div>
+
+      <div class="policy-banner">
+        <div class="policy-col">
+          <h3>Dev &amp; Feature Branches: Warn Only</h3>
+          <p>Issues show as yellow warnings so developers get fast feedback and can keep working without getting stuck.</p>
+        </div>
+        <div class="policy-col">
+          <h3>Master &amp; Release Branches: Hard Block</h3>
+          <p>High-risk bugs, leaked secrets, or unsigned images stop the build automatically before reaching production.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-slide="4" data-title="Real Project 2: Kubernetes, Terraform & Team Work"
+      data-notes="Say: Beyond security pipelines, I focus on keeping production stable and making life easier for developers. On OpenShift, I set up rolling updates and Pod Disruption Budgets so users never see downtime during releases, plus Grafana dashboards to catch problems early. Outside AXA, I also delivered a client project called automateCRM using Docker, Jenkins, and Terraform on AWS, which removed over 4 hours of daily manual work.">
+      <div class="slide-meta">
+        <span class="slide-kicker">04. Reliability &amp; Automation</span>
+        <span class="slide-counter mono">04 / 08</span>
+      </div>
+      <h2>Keeping Apps Reliable &amp; Easy to Deploy</h2>
+      <div class="editorial-grid">
+        <div class="panel">
+          <h3>Kubernetes &amp; OpenShift Daily Work</h3>
+          <ul class="clean-list">
+            <li>Set up rolling updates and Pod Disruption Budgets (PDBs) so deployments finish with zero downtime.</li>
+            <li>Managed Deployments, Services, ConfigMaps, Secrets, Ingress/Routes, storage volumes (PVCs), and CronJobs.</li>
+            <li>Created 6 reusable Jenkins Shared Libraries so new projects can onboard to CI/CD quickly.</li>
+            <li>Built Grafana dashboards to spot errors early and debug incidents together with developers.</li>
+          </ul>
+        </div>
+        <div class="panel panel-accent">
+          <h3>Other Real Projects I Built</h3>
+          <ul class="clean-list">
+            <li><strong>automateCRM (AWS + Terraform):</strong> Dockerized Laravel CRM with Jenkins and Terraform on AWS. Removed 4+ hours of daily manual Excel syncing.</li>
+            <li><strong>Server Hardening (31 Servers):</strong> Built a PowerShell tool with dry-run mode to fix Qualys security issues across 31 enterprise servers.</li>
+            <li><strong>CARE Reporting App:</strong> Node.js + SQL Server tool replacing 95+ old Crystal Reports.</li>
+            <li><strong>automateERP:</strong> Full-stack React + Django app with 80%+ automated tests and Trivy scans.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-slide="5" data-title="How I Would Design Mesh403 on Kubernetes"
+      data-notes="Say: Based on what I read about Mesh403, you run a Zero-Trust Data Mesh with file transfer nodes and event-driven services. If I design this on Kubernetes, I use 5 simple security layers: First, CI builds and signs images, and ArgoCD pulls changes from Git. Second, we block all pod traffic by default with NetworkPolicies and encrypt traffic with mTLS. Third, containers run as non-root with read-only filesystems, and secrets come from Vault or AWS Secrets Manager. Fourth, file transfer workers use a queue so they can scale smoothly and finish active transfers before shutting down. Fifth, Prometheus, Grafana, and centralized logs track everything.">
+      <div class="slide-meta">
+        <span class="slide-kicker">05. Architecture Idea for Mesh403</span>
+        <span class="slide-counter mono">05 / 08</span>
+      </div>
+      <h2>5-Layer Zero-Trust Setup for Mesh403</h2>
+      <p class="lead">Simple, practical Kubernetes design for secure data sharing, file transfer nodes, and event-driven services.</p>
+
+      <div class="arch-stack">
+        <div class="arch-layer">
+          <div class="arch-layer-title">1. CI/CD &amp; GitOps</div>
+          <div>
+            <div class="arch-layer-detail">CI scans code and Docker images, signs them with Cosign, and updates a GitOps repo.</div>
+            <div class="arch-layer-sub">ArgoCD or Flux pulls the change into Kubernetes automatically, so Git is always the source of truth.</div>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="arch-layer-title">2. Zero-Trust Network</div>
+          <div>
+            <div class="arch-layer-detail">Default-Deny <span class="mono">NetworkPolicy</span> blocks all pod traffic first, then opens only needed ports.</div>
+            <div class="arch-layer-sub">A Service Mesh (Istio, Linkerd, or Cilium) adds automatic mTLS encryption between microservices.</div>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="arch-layer-title">3. Safe Pods &amp; Secrets</div>
+          <div>
+            <div class="arch-layer-detail">Pods run as non-root with a read-only filesystem and all Linux capabilities dropped.</div>
+            <div class="arch-layer-sub">No secrets stored in Git: External Secrets Operator pulls them from AWS Secrets Manager or Vault.</div>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="arch-layer-title">4. File Transfer Workers</div>
+          <div>
+            <div class="arch-layer-detail">A queue (Kafka, NATS, or Redis) separates API checks from background file transfers.</div>
+            <div class="arch-layer-sub">KEDA scales workers by queue size, and graceful shutdown (<span class="mono">SIGTERM</span> + <span class="mono">preStop</span>) prevents broken transfers during updates.</div>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="arch-layer-title">5. Monitoring &amp; Logs</div>
+          <div>
+            <div class="arch-layer-detail">Prometheus + Grafana track latency, traffic, errors, and allow/deny counts in real time.</div>
+            <div class="arch-layer-sub">Fluent Bit sends JSON audit logs to ELK/OpenSearch, and OpenTelemetry traces requests across services.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-slide="6" data-title="Live Docker Demo & Grafana Dashboard"
+      data-notes="Say: To show this is not just theory, I built a live 6-container Docker stack running on my laptop right now. When I click 'Send Valid File Transfer', the request goes through hardened NGINX to our policy API. The API checks the token and team name, creates a SHA-256 hash, and puts a job into a private Redis queue. A separate worker picks it up. Now let me click 'Test Bad Token' to show how Zero-Trust blocks it with HTTP 403. Finally, I will send 5 test requests and open Grafana on port 3000 so you can see the live charts update.">
+      <div class="slide-meta">
+        <span class="slide-kicker">06. Live Docker Demo</span>
+        <span class="slide-counter mono">06 / 08</span>
+      </div>
+      <h2>Live Zero-Trust Data Transfer Demo</h2>
+      <p class="lead">6 hardened Docker containers running live right now: NGINX, Policy API, private Redis queue, Transfer Worker, Prometheus, and Grafana.</p>
+
+      <div class="flow-strip" aria-label="Request path">
+        <span class="flow-node">1. Browser</span>
+        <span class="flow-sep" aria-hidden="true">-&gt;</span>
+        <span class="flow-node">2. NGINX Proxy</span>
+        <span class="flow-sep" aria-hidden="true">-&gt;</span>
+        <span class="flow-node">3. Policy API (Allow / 403)</span>
+        <span class="flow-sep" aria-hidden="true">-&gt;</span>
+        <span class="flow-node">4. Private Redis Queue</span>
+        <span class="flow-sep" aria-hidden="true">-&gt;</span>
+        <span class="flow-node">5. Transfer Worker + Grafana</span>
+      </div>
+
+      <div class="demo-grid">
+        <div class="panel">
+          <h3>Try Live Requests</h3>
+          <div class="control-group">
+            <div class="form-field">
+              <label for="domainSelect">Choose Team / Data Domain</label>
+              <select id="domainSelect">
+                <option value="energy.wellsite">energy.wellsite (Allowed Team)</option>
+                <option value="geotech.subsurface">geotech.subsurface (Allowed Team)</option>
+                <option value="esg.telemetry">esg.telemetry (Allowed Team)</option>
+                <option value="untrusted.external">untrusted.external (Not Allowed - Will Return 403)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="datasetInput">File Name to Transfer</label>
+              <input id="datasetInput" type="text" value="well-log-batch-2026q4.las" />
+            </div>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="btnAllow">Send Valid File Transfer</button>
+              <button type="button" class="btn btn-danger" id="btnDeny">Test Bad Token (403)</button>
+              <button type="button" class="btn" id="btnBurst">Send 5 Test Requests</button>
+              <button type="button" class="btn" id="btnRefresh">Refresh</button>
+            </div>
+          </div>
+
+          <div class="obs-links">
+            <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer" class="btn">Open Live Grafana (:3000)</a>
+            <a href="http://localhost:9090/targets" target="_blank" rel="noopener noreferrer" class="btn">Open Prometheus (:9090)</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Live Results From Containers</h3>
+          <div class="telemetry-strip">
+            <div class="metric-box">
+              <div class="metric-num mono allow" id="statAllow">0</div>
+              <div class="metric-caption">Allowed (202)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num mono deny" id="statDeny">0</div>
+              <div class="metric-caption">Blocked (403)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-num mono" id="statWorker">0</div>
+              <div class="metric-caption">Worker Completed</div>
+            </div>
+          </div>
+
+          <div id="demoStatus" class="status-box" role="status" aria-live="polite">
+            Connecting to the live API container...
+          </div>
+          <div id="eventFeed" class="event-feed" aria-label="Live request log"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-slide="7" data-title="Ready-to-Use Code Examples (K8s, ArgoCD, Terraform, CI)"
+      data-notes="Say: I also wrote real Kubernetes, ArgoCD, Terraform, and CI config files for this demo. Feel free to tell me which one you would like to look at. Each file follows strict security best practices: default-deny networking, non-root pods with read-only filesystems, zero plaintext secrets in Git, Terraform state locking, and pinned CI action versions.">
+      <div class="slide-meta">
+        <span class="slide-kicker">07. Real Code Examples</span>
+        <span class="slide-counter mono">07 / 08</span>
+      </div>
+      <h2>Kubernetes, GitOps, Terraform &amp; CI Files</h2>
+      <p class="lead">Click any tab below to view the real files included in this project.</p>
+
+      <div class="code-tabs" role="tablist" aria-label="Code example files">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-file="networkpolicy-zero-trust.yaml">1. K8s NetworkPolicy</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-file="deployment-governance.yaml">2. Hardened K8s Pod</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-file="argocd-application.yaml">3. ArgoCD GitOps</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-file="main.tf">4. Terraform AWS</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-file="github-actions-ssdlc.yml">5. Secure CI Pipeline</button>
+      </div>
+
+      <div class="explain-box" id="codeExplain">
+        Loading explanation...
+      </div>
+
+      <div class="code-frame">
+        <div class="code-toolbar">
+          <span class="mono" id="codeFileName">networkpolicy-zero-trust.yaml</span>
+          <button type="button" class="btn" id="btnCopyCode">Copy File</button>
+        </div>
+        <pre class="code-pre mono" id="codeContent">Loading file...</pre>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-slide="8" data-title="My First 90 Days & Questions for You"
+      data-notes="Say: To wrap up, here is how I would start in my first 90 days. In month one, I learn your current clusters, pipelines, and pain points, and fix quick wins like health probes and docs. In month two, I strengthen CI security checks, GitOps sync, and zero-trust pod rules. In month three, I work with QA and SRE on autoscaling, failure drills, and easy templates for developers. Thank you for listening, and I have 3 quick questions about your setup if we have time.">
+      <div class="slide-meta">
+        <span class="slide-kicker">08. 90-Day Plan &amp; Questions</span>
+        <span class="slide-counter mono">08 / 08</span>
+      </div>
+      <h2>How I Would Start at Mesh403</h2>
+      <div class="roadmap-grid">
+        <div class="roadmap-col">
+          <div class="roadmap-period mono">FIRST 30 DAYS</div>
+          <h3>Learn &amp; Quick Wins</h3>
+          <ul class="clean-list">
+            <li>Understand your current Kubernetes clusters, CI/CD tools, Terraform setup, and transfer nodes.</li>
+            <li>Review current monitoring dashboards, RBAC permissions, and secret management.</li>
+            <li>Deliver quick wins: health probes, resource limits, and clear runbooks.</li>
+          </ul>
+        </div>
+        <div class="roadmap-col">
+          <div class="roadmap-period mono">DAYS 31 TO 60</div>
+          <h3>Automate &amp; Harden</h3>
+          <ul class="clean-list">
+            <li>Standardize CI/CD templates with secret, code, image, and IaC security scans.</li>
+            <li>Improve GitOps workflows (ArgoCD/Flux) and immutable image deployments.</li>
+            <li>Tighten NetworkPolicies and move any static secrets to a proper secret store.</li>
+          </ul>
+        </div>
+        <div class="roadmap-col">
+          <div class="roadmap-period mono">DAYS 61 TO 90</div>
+          <h3>Scale &amp; Test Reliability</h3>
+          <ul class="clean-list">
+            <li>Tune autoscaling (HPA/KEDA) and safe shutdown for event-driven file transfer workers.</li>
+            <li>Run rollback and pod-failure tests together with QA and SRE teams.</li>
+            <li>Create simple self-service templates so developers can ship faster and safer.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel panel-accent">
+        <h3>Questions I Would Like to Ask You</h3>
+        <ul class="clean-list">
+          <li>Do your file transfer nodes run only in your cloud Kubernetes clusters, or also on customer servers?</li>
+          <li>What is the biggest DevOps or deployment problem you want this role to fix first?</li>
+          <li>Which tools are you using today for Kubernetes, CI/CD, GitOps, and secrets?</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <aside class="notes-drawer" id="notesDrawer" hidden aria-label="Easy speaking script">
+    <div class="notes-header">
+      <strong>Easy Speaking Script (Press N to hide before sharing screen)</strong>
+      <button type="button" class="btn" id="btnCloseNotes">Close</button>
+    </div>
+    <p class="notes-body" id="notesText"></p>
+  </aside>
+
+  <div class="modal-backdrop" id="overviewModal" hidden role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="overviewTitle">Jump to Slide</h3>
+        <button type="button" class="btn" id="btnCloseOverview">Close (Esc)</button>
+      </div>
+      <div class="overview-list" id="overviewList"></div>
+    </div>
+  </div>
+
+  <footer class="bottombar">
+    <span class="shortcut-hint mono">Keys: Left / Right slides | G list | N speaking script | T theme | 1-8 jump</span>
+    <div class="nav-buttons">
+      <button type="button" class="btn" id="btnPrev">Back</button>
+      <button type="button" class="btn btn-primary" id="btnNext">Next Slide</button>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

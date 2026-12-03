@@ -1,0 +1,109 @@
+{
+  "uid": "mesh403-live-obs",
+  "title": "Mesh403 Zero-Trust Data Exchange Observability",
+  "tags": ["mesh403", "zero-trust", "devops", "demo"],
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Authorized Exchanges (ALLOW)",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "mesh403-prom" },
+      "targets": [
+        { "expr": "mesh403_policy_decisions_total{decision=\"allow\"}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "green" },
+          "decimals": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Blocked Violations (403 DENY)",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "mesh403-prom" },
+      "targets": [
+        { "expr": "mesh403_policy_decisions_total{decision=\"deny\"}", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "red" },
+          "decimals": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Worker Completed Transfers",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "mesh403-prom" },
+      "targets": [
+        { "expr": "mesh403_worker_processed_total", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "blue" },
+          "decimals": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Governed Payload Transferred (Bytes)",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "mesh403-prom" },
+      "targets": [
+        { "expr": "mesh403_transfer_bytes_total", "refId": "A" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes",
+          "color": { "mode": "fixed", "fixedColor": "purple" }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Policy Decisions Over Time (Allow vs Deny)",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "mesh403-prom" },
+      "targets": [
+        {
+          "expr": "mesh403_policy_decisions_total",
+          "legendFormat": "{{decision}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Delegated Worker Throughput & Gateway Eval Latency (ms)",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "mesh403-prom" },
+      "targets": [
+        {
+          "expr": "mesh403_worker_processed_total",
+          "legendFormat": "Worker Processed",
+          "refId": "A"
+        },
+        {
+          "expr": "mesh403_last_policy_eval_ms",
+          "legendFormat": "Policy Eval (ms)",
+          "refId": "B"
+        }
+      ]
+    }
+  ]
+}

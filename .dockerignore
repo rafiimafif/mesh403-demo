@@ -1,0 +1,7 @@
+.git
+.github
+.gitignore
+README.md
+ARCHITECTURE_AND_FLOW.md
+*.log
+.env*

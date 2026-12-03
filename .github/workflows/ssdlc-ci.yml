@@ -1,0 +1,83 @@
+name: Zero-Trust SSDLC CI & Live Smoke Test
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ssdlc-gate:
+    name: Secrets, IaC/K8s Audit, Image Scan & Live Smoke Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Secret scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Kubernetes & Terraform security scan (Checkov)
+        run: |
+          # Account-scoped KMS resource policy is injected per AWS account in production
+          docker run --rm -v "${{ github.workspace }}:/src" bridgecrew/checkov:3.2.369 \
+            -d /src/k8s -d /src/terraform \
+            --skip-check CKV2_AWS_64 \
+            --compact
+
+      - name: Build hardened container images
+        run: docker compose build
+
+      - name: Container vulnerability scan (Trivy)
+        env:
+          BRANCH_NAME: "${{ github.ref_name }}"
+        run: |
+          if [ "$BRANCH_NAME" = "main" ]; then
+            EXIT_CODE=1
+          else
+            EXIT_CODE=0
+          fi
+          for IMG in mesh403-interview-demo-governance-gateway:latest mesh403-interview-demo-transfer-worker:latest; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.2 \
+              image --severity CRITICAL --ignore-unfixed --exit-code "$EXIT_CODE" "$IMG"
+          done
+
+      - name: Live Zero-Trust smoke test (202 Allow + 403 Deny + Worker)
+        run: |
+          docker compose up -d
+          trap 'docker compose down -v' EXIT
+
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/healthz >/dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+
+          ALLOW_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:8080/api/exchange \
+            -H "Content-Type: application/json" \
+            -H "X-Mesh-Token: mesh403-local-demo-token" \
+            -d '{"domain":"energy.wellsite","dataset":"ci-smoke.las","payloadSizeKb":128}')
+          test "$ALLOW_CODE" -eq 202
+
+          DENY_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://127.0.0.1:8080/api/exchange \
+            -H "Content-Type: application/json" \
+            -H "X-Mesh-Token: invalid-token" \
+            -d '{"domain":"energy.wellsite","dataset":"ci-bad.las"}')
+          test "$DENY_CODE" -eq 403
+
+          sleep 3
+          curl -fsS http://127.0.0.1:8080/api/events | grep -q '"workerProcessed":1'

@@ -1,0 +1,146 @@
+name: mesh403-interview-demo
+
+networks:
+  mesh_edge:
+    driver: bridge
+  mesh_internal:
+    driver: bridge
+    internal: true
+  mesh_obs:
+    driver: bridge
+
+services:
+  deck:
+    build:
+      context: .
+      dockerfile: deck/Dockerfile
+    container_name: mesh403-deck
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      governance-gateway:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - mesh_edge
+    restart: unless-stopped
+
+  governance-gateway:
+    build:
+      context: ./services/governance-gateway
+      dockerfile: Dockerfile
+    container_name: mesh403-governance-gateway
+    environment:
+      PORT: "3000"
+      REDIS_HOST: "event-bus"
+      REDIS_PORT: "6379"
+      MESH_POLICY_TOKEN: "${MESH_POLICY_TOKEN:-mesh403-local-demo-token}"
+    depends_on:
+      event-bus:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - mesh_edge
+      - mesh_internal
+      - mesh_obs
+    restart: unless-stopped
+
+  transfer-worker:
+    build:
+      context: ./services/transfer-worker
+      dockerfile: Dockerfile
+    container_name: mesh403-transfer-worker
+    environment:
+      METRICS_PORT: "3001"
+      REDIS_HOST: "event-bus"
+      REDIS_PORT: "6379"
+    depends_on:
+      event-bus:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - mesh_internal
+      - mesh_obs
+    restart: unless-stopped
+
+  event-bus:
+    image: redis:7-alpine
+    container_name: mesh403-event-bus
+    user: "999:999"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    read_only: true
+    tmpfs:
+      - /data:size=64m,noexec,nosuid,uid=999,gid=999
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - mesh_internal
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.45.0
+    container_name: mesh403-prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=2h"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - mesh_obs
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:10.0.3
+    container_name: mesh403-grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: "/var/lib/grafana/dashboards/mesh403-dashboard.json"
+      GF_USERS_DEFAULT_THEME: "dark"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - mesh_obs
+    restart: unless-stopped
