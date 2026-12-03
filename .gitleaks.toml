@@ -1,0 +1,10 @@
+title = "Mesh403 Demo Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow non-sensitive local demo fixture token used for localhost interview smoke tests"
+regexes = [
+  '''mesh403-local-demo-token''',
+]

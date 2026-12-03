@@ -26,9 +26,9 @@ jobs:
           persist-credentials: false
 
       - name: Secret scan (Gitleaks)
-        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src:ro" zricethezav/gitleaks:v8.21.2 \
+            detect --source /src --config /src/.gitleaks.toml --redact --verbose
 
       - name: Kubernetes & Terraform security scan (Checkov)
         run: |
