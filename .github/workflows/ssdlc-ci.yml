@@ -51,7 +51,7 @@ jobs:
             EXIT_CODE=0
           fi
           for IMG in mesh403-interview-demo-governance-gateway:latest mesh403-interview-demo-transfer-worker:latest; do
-            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.2 \
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
               image --severity CRITICAL --ignore-unfixed --exit-code "$EXIT_CODE" "$IMG"
           done
 
